@@ -4,7 +4,7 @@
  1. [Serializing a Custom MIME Type](https://github.com/Skullabs/kikaha/wiki/Serializing-a-Custom-MIME-Type)
  1. [Consuming a Custom MIME Type](https://github.com/Skullabs/kikaha/wiki/Consuming-a-Custom-MIME-Type)
  1. [Low-level HTTP routing](https://github.com/Skullabs/kikaha/wiki/Low-level-HTTP-routing)
- 1. [Context provided routing parameters](https://github.com/Skullabs/kikaha/wiki/Context-provided-routing-parameters)
+ 1. [Extracting arguments](https://github.com/Skullabs/kikaha/wiki/Extracting-arguments)
 1. [Configuring authentication](https://github.com/Skullabs/kikaha/wiki/Configuring-authentication)
 1. [Templating with mustache](https://github.com/Skullabs/kikaha/wiki/Templating-with-mustache)
 1. Scaling out
