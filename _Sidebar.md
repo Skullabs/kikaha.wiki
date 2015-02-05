@@ -11,3 +11,4 @@
  1. [Clustering sessions](https://github.com/Skullabs/kikaha/wiki/Clustering-sessions)
  1. [Hazelcast integration](https://github.com/Skullabs/kikaha/wiki/Hazelcast-integration)
  1. [Scaling out specific parts of your software](https://github.com/Skullabs/kikaha/wiki/Scaling-out-specific-parts-of-your-software)
+1. [Configuring the server](https://github.com/Skullabs/kikaha/wiki/Configuring-the-server)
