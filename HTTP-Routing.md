@@ -1,12 +1,24 @@
-## What is a Web Resource?
+### What is a Web Resource?
 ```
 TODO
 ```
-## Synchronous Responses
+### Handing requests with Synchronous responses
 ```
 TODO
 ```
-## Asynchronous Responses
+### Handling requests with Asynchronous responses
+```
+TODO
+```
+### Reading request parameters
+```
+TODO
+```
+### Consuming the body of a (POST/PUT) request
+```
+TODO
+```
+### Handling file uploads
 ```
 TODO
 ```
