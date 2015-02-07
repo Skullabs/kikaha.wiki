@@ -7,7 +7,7 @@ The easiest way to create a new kikaha application is through maven. First of al
 
 	<parent>
 		<groupId>io.skullabs.kikaha</groupId>
-		<version>1.2.0</version>
+		<version>1.3.0</version>
 		<artifactId>kikaha-project</artifactId>
 	</parent>
 
