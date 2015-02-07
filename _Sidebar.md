@@ -1,5 +1,4 @@
 1. [Creating a new application](https://github.com/Skullabs/kikaha/wiki/Create-new-application)
-1. [Serving static files](https://github.com/Skullabs/kikaha/wiki/Serving-Static-Files)
 1. [Configuring the server](https://github.com/Skullabs/kikaha/wiki/Configuring-the-server)
 1. [HTTP Routing](https://github.com/Skullabs/kikaha/wiki/HTTP-Routing)
  1. [Serializing a Custom MIME Type](https://github.com/Skullabs/kikaha/wiki/Serializing-a-Custom-MIME-Type)
