@@ -13,4 +13,4 @@ server {
 }
 ```
 
-Note that Kikaha does not support listening to multiple TCP ports. You should set the ```server.port``` value to the expected HTTPS you want users access your application. The default HTTPS port is 443.
+Note that, as a micro container, Kikaha does not support listening to multiple TCP ports. You should manually set the ```server.port``` value to the expected HTTPS you want users access your application. By default, browsers expects HTTPS communication under the port 443, as defined by [HTTP over TLS](http://tools.ietf.org/html/rfc2818#section-2.3) spec.
