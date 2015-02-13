@@ -1,4 +1,4 @@
-In order to configure a SSL certificated server for you application, just point your JKS certificate at the kikaha's configuration file as shown bellow:
+In order to configure a SSL certificated server for you application, just point your JKS certificate at the ```server.ssl.keystore``` parameter of your [kikaha's configuration file](https://github.com/Skullabs/kikaha/wiki/Configuring-the-server) as shown bellow:
 
 ```
 server {
