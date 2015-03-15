@@ -167,8 +167,8 @@ server {
 				max-idle-seconds: 0
 				eviction-policy: "LRU"
 				max-size {
-	    				policy:"PER_NODE"
-	    				value: 5000
+					policy:"PER_NODE"
+					value: 5000
 				}
 				eviction-percentage: 25
 				near-cache {
@@ -176,18 +176,19 @@ server {
 					cache-local-entries: false
 				}
 				map-store {
+					class-name: "com.hazelcast.examples.MapStore"
 					enabled: "true"
 					write-delay-seconds: 60
 				}
 				indexes: [
 				#	{ ordered: true, attribute:"id" },
-				#	{ ordered:false, attribute:"name" }
+				#	{ ordered: false, attribute:"name" }
 				]
 				entry-listeners: [
 				#{
 				#	include-value: true
 				#	local: false
-				#	class-name: com.hazelcast.examples.EntryListener
+				#	class-name: "com.hazelcast.examples.EntryListener"
 				#}
 				]
 			}
