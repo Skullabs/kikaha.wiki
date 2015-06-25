@@ -1,2 +1,2 @@
 Documentation was moved [http://kikaha.skullabs.io](http://kikaha.skullabs.io).
-Thanks for Readme.io that is supporting this project providing a free account.
+We would like to thank to Readme.io guys that are supporting this project providing a free documentation account for Kikaha.
