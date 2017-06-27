@@ -22,13 +22,14 @@ For a more detailed overview about SPI, please take a deep look at the **[Java's
 
 ## CDI Support (JSR-330 and JSR-299)
 Once Kikaha was designed as a micro-services middleware, in order to keep things simple and avoid complicated/obfuscated code design, it only offers basic JSR-330 and JSR-299 support. Bellow a comparison table of Annotations that is supported by Kikaha CDI Module.
+
 |Functionality|CDI JSR-330|
-|:-------------|:-------------:|:-------------:|
+|:-------------|:-------------|
 |Singleton services|javax.inject.Singleton|
 |Inject a service into a field|javax.inject.Inject|
 |Producer/factory method pattern|javax.enterprise.inject.Produces (JSR-299)|
 |A method that should be dispatched after a service is instantiated.|javax.annotation.PostConstruct|
-|Multiple services implementing the same type|javax.inject.Inject +\njavax.enterprise.inject.Typed (works only on Iterable/Collection fields)|
+|Multiple services implementing the same type|javax.inject.Inject + javax.enterprise.inject.Typed (works only on Iterable/Collection fields)|
 |Create annotations that qualifies candidates to be injected|javax.inject.Qualifier|
 
 In order to activate CDI support you should include the ```kikaha-injection``` module on your dependency list.
@@ -244,7 +245,6 @@ public class AServiceThatPrintTheNameOfHero {
 ```
 At this exemple, we can see that behaves exactly as in the later example and does not depends on ```kikaha.config.Config``` file, but the default implementation available at the CDI Context will always be populated with the hero name defined at the entry ```my-app.hero-name``` available at your ```application.conf``` file. In other hand, if, for some reason, you need to create it manually it is just a matter of write ```new ManuallyCreatedHeroProvider( "name here" )```.
 
-> __Be aware of multiple copies of the same object__
-> Is important to say that, unlike the Singleton ones, objects created through the Factory Pattern may have more than one copy. Every time a class needs an object that is provided through this pattern, the CDI execute the factory method in order to retrieve the expected object. This means that, if you have two services that needs to inject the same type of object - which is provided through this pattern - both will receive new copies of this object.
+> __Be aware of multiple copies of the same object__. Is important to say that, unlike the Singleton ones, objects created through the Factory Pattern may have more than one copy. Every time a class needs an object that is provided through this pattern, the CDI execute the factory method in order to retrieve the expected object. This means that, if you have two services that needs to inject the same type of object - which is provided through this pattern - both will receive new copies of this object.
 
 > If you have a Singleton implementation of a specific type and also have a method annotated with the ```@Produces``` annotation, the CDI will always use the object created by the factory as an injectable candidate - even if the method returns ```null```.
