@@ -1,7 +1,3 @@
----
-title: "Kikaha Philosophy"
-excerpt: "We have solid principles we should live by"
----
 > Man cannot discover new oceans unless he has the courage to lose sight of the shore.
 
 Quite often we hear a sales man talking about innovation, how his company will delivery a new version of a software bringing up a huge set of features that will change the way the industry will perform its daily tasks. But a wise developer will take a look into that software and see that the innovation the seller was talking about was just a few buttons that shows new windows. *We all know that innovation isn't about offer new features, but a create an experience that really solves the end user's problem.*
@@ -18,7 +14,7 @@ We believe that most of developers need a convention to follow while developing 
 Undertow intent to be more generic and it make sense, specially to JBoss Community, where it behave as basis to Wildfly, the most important Open Source JEE container. Kikaha, in other hand, was designed to bootstrap Undertow transparently, automatically deploying routes with no repetitive start up routines. *One of our main goals is to cover all Undertow API*, and then, complex configurations like [this one](http://undertow.io/undertow-docs/undertow-docs-1.2.0/index.html#assembling-a-server-manually) will be totally optional.
 
 ## Really low footprint
-While most of Java containers consumes a lot of RAM and takes up to 200Mb of disk space, a [simple Kikaha application](doc:creating-your-first-http-route) uses less than 5Mb of disk space and consumes near to 10Mb of RAM under average load. We have a heavy load application delivering up to 100K requests per second taking slightly more than 700Mb of RAM.
+While most of Java containers consumes a lot of RAM and takes up to 200Mb of disk space, a [simple Kikaha application](creating-your-first-http-route) uses less than 5Mb of disk space and consumes near to 10Mb of RAM under average load. We have a heavy load application delivering up to 100K requests per second taking slightly more than 700Mb of RAM.
 
 ## A clean code server for clean coder developers
 We know there is a lot of work to make Kikaha's code even more cleaner, but we believe we did a great job providing a nice well crafted API. We follow Uncle Bob's SOLID principles wherever is possible and make a great effort keeping our code coverage very close to 75%.
