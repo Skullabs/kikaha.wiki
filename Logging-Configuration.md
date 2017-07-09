@@ -1,4 +1,4 @@
-Kikaha use sSLF4J as its main log implementation. It means that, you can use any logging service that is compatible with SLF4J as you logging implementation.
+Kikaha uses SLF4J as its main log implementation. It means you can use any logging service that is compatible with SLF4J as you logging implementation.
 
 ## Using the SLF4j
 Bellow a sample code using the core API.
@@ -8,8 +8,11 @@ import org.slf4j.LoggerFactory;
 
 // http://www.slf4j.org/manual.html
 public class HelloWorld {
-  public static void main(String[] args) {
+
+  private static final 
     Logger logger = LoggerFactory.getLogger(HelloWorld.class);
+
+  public static void main(String[] args) {
     logger.info("Hello World");
   }
 }
