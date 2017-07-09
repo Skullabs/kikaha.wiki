@@ -64,16 +64,13 @@ $ kikaha build
 # running your just built project
 $ java -jar output/the-generated-runnable.jar
 ```
-## Integration Tests vs Unit Tests
-By default, ```kikaha-project``` provides a set of unit-test configuration for your project. It allows you configure whether you will run all your unit tests, all your integration tests or both. Bellow is the default configuration.
-```xml
-<properties>
-  <config.skip.tests>false</config.skip.tests>
-  <config.skip.tests.unit>${config.skip.tests}</config.skip.tests.unit>
-  <config.skip.tests.integration>${config.skip.tests}</config.skip.tests.integration>
-</properties>
-```
-With you want to skip unit tests, you can run your command line redefining the ```config.skip.tests.integration``` to ```true```. It also makes easier to create tests and deployment profiles to your project.
+## Configuring your maven project
+`kikaha-project` was designed to be easily configurable. Most of its configurations are changeable through maven properties. There is a lot of properties in which you are able to change kikaha-project's default behavior, but the important ones are listed bellow:
+- **config.skip.tests**: if set to **true** all tests will be skip. [default: false]
+- **config.skip.tests.unit**: if set to **true** all **unit** tests will be skip. [default: false]
+- **config.skip.tests.integration**: if set to **true** all **integration** tests will be skip. [default: false]
+- **config.plugins.jar.enabled**: if set to **true** a _fat jar_ will be created for your project every time you run `mvn clean install`. [default: false]
+- **config.plugins.package.enabled**: if set to **true** a _zip_ will be created for your project every time you run `mvn clean install`. [default: false]
 
 ## Keep control of your project dependencies
 As mentioned before, ```kikaha-project``` provides a set of dependencies ready to be imported on your project but only the bellow set of dependencies (both not needed at runtime) are automatically set on your project. These dependencies are useful libraries that will make easier to test unity your source code and avoid repetitive boilerplate codes.
