@@ -1,7 +1,7 @@
 ### Kikaha Wro4j Integration.
 `Kikaha v2.0.4` `wro4j v1.8.0`
 
-Improving web page performance with **Wro4j** in **Kikaha**.
+Improving web page performance with [**Wro4j**](https://github.com/wro4j/wro4j) in **Kikaha**.
 
 1. Add maven dependency in `pom.xml`.
 ```
