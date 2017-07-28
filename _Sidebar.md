@@ -46,6 +46,7 @@
 - [Creating your first HTTP route](creating-your-first-http-route)
 - [Kikaha's command line interface](kikahas-cli)
 - [Configuring your favorite IDE](configuring-your-favorite-ide)
+- [Wro4j Integration](https://github.com/Skullabs/kikaha/wiki/Kikaha-Wro4j-Integration)
 
 **ADVANCED TOPICS**
 - [Creating custom modules](creating-custom-modules)
