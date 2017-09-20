@@ -1,7 +1,5 @@
----
-title: "uRouting API"
-excerpt: "A simple routing API in a JAXRS fashion optimized at compile time"
----
+The uRouting (micro routing) API is a simple routing API in a JAXRS fashion optimized at compile time. It aims to provide a friendly and useful routing mechanism to developers, simplifying the way you used to create RESTFul endpoints with Undertow's API.
+
 ## What is a route?
 The router is the component that translates each incoming HTTP request to a method call. In this documentation we conventionally call these methods ```route```. The main Kikaha's **micro Routing** mechanism is defined by the ```kikaha-urouting``` module, although is also possible to through ```io.undertow.server.HttpHandler```.
 
@@ -15,23 +13,24 @@ Yes, it is just a tiny bridge layer between your code and Undertow server.
 The micro routing was developed to be simple and with low (or almost no) overhead. Its API was strongly inspired by** [JAX-RS](http://www.mkyong.com/tutorials/jax-rs-tutorials/)**, **[Play Framework](https://www.playframework.com)** and **[Scalatra](http://www.scalatra.org)**, both awesome and powerful technologies that together cover most part of JVM's web developers community.
 
 Basically, to create a micro route you should annotate a method with a ```@GET``` and ```@Path``` annotations, as shown by the bellow example.
-[block:callout]
-{
-  "type": "info",
-  "body": "The sample codes provided here will make use of classes from ```kikaha.urouting.api``` package. Consider add the ```import kikaha.urouting.api.*;``` on your source in order to reproduce the follow examples."
-}
-[/block]
 
-[block:code]
-{
-  "codes": [
-    {
-      "code": "public class UserResource {\n\n    // the stored data\n    final List<User> users = new ArrayList<>();\n\n    @Path( \"users\" )\n    @GET\n    @Produces(\"application/json\")\n    public List<User> retrieveAllUsers(){\n      return users;\n    }\n}",
-      "language": "java"
+> The sample codes provided here will make use of classes from ```kikaha.urouting.api``` package. Consider add the ```import kikaha.urouting.api.*;``` on your source in order to reproduce the follow examples.
+
+```java
+public class UserResource {
+
+    // the stored data
+    final List<User> users = new ArrayList<>();
+
+    @Path( "users" )
+    @GET
+    @Produces("application/json")
+    public List<User> retrieveAllUsers(){
+      return users;
     }
-  ]
 }
-[/block]
+```
+
 > Notes:
 > * It is also possible to define a root path for every route method you create on your class annotating the class with a ```@kikaha.urouting.api.Path```.
 > * The ```@kikaha.urouting.api.Produces``` statically defines which is the Content-Type you intent to return
@@ -41,17 +40,25 @@ Basically, to create a micro route you should annotate a method with a ```@GET``
 Yes. Some web resources may take a long time to retrieve all data needed to send a response to the HTTP client, such as database queries or web crawling. In case like this you may need to handle the request in an asynchronous fashion to avoid starving Undertow resources ( worker threads, etc ).
 
 The bellow sample code shows how you can send an asynchronous response to the client once your database have a response. The response is sent by ask the ```kikaha.urouting.api.AsyncResponse``` object that was "injected" by the **Request Context** (there is a topic covering this bellow).
-[block:code]
-{
-  "codes": [
-    {
-      "code": "public class AsyncUserResource {\n\n\t// the database implementation to simplify this sample code\n  // we will use hypothetical implementation bellow to mimic an async db client\n  AsyncDBClient db;\n  \n  @GET\n\t@Path(\"users\")\n  @Produces( Mimes.JSON )\n  public void retrieveUsers( @Context AsyncResponse response ){\n\t\tdb.select().from( User.class )\n      .resultList( ( foundUsers ) -> {\n        response.write( foundUsers );\n      });\n  }\n}",
-      "language": "java",
-      "name": null
-    }
-  ]
+```java
+public class AsyncUserResource {
+
+  // the database implementation to simplify this sample code
+  // we will use hypothetical implementation bellow to mimic an async db client
+  AsyncDBClient db;
+  
+  @GET
+  @Path("users")
+  @Produces( Mimes.JSON )
+  public void retrieveUsers( @Context AsyncResponse response ){
+    db.select().from( User.class )
+      .resultList( ( foundUsers ) -> {
+        response.write( foundUsers );
+      });
+  }
 }
-[/block]
+```
+
 ## Which HTTP methods you are able to handle?
 The following HTTP methods Kikaha is able to handle:
 * GET - `kikaha.urouting.api.GET`
@@ -62,33 +69,44 @@ The following HTTP methods Kikaha is able to handle:
 
 ## How can I consume the body of a POST or PUT request?
 The sample bellow shows how is possible to handle a POST/PUT request with micro Routing API.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "public class UserResource {\n\n    // the stored data\n    final Set<User> users = new HashSet<>();\n\n  \t// handling both PUT and POST to simplify the example\n    @POST @PUT\n    @Path( \"users\" )\n    @Consumes(\"application/json\")\n  \t// once it does not return a response, the default response is 204\n    public void addUser( User user ){\n      users.add( user );\n    }\n}",
-      "language": "java"
+```java
+public class UserResource {
+
+    // the stored data
+    final Set<User> users = new HashSet<>();
+
+    // handling both PUT and POST to simplify the example
+    @POST @PUT
+    @Path( "users" )
+    @Consumes("application/json")
+    // once it does not return a response, the default response is 204
+    public void addUser( User user ){
+      users.add( user );
     }
-  ]
 }
-[/block]
-> Notes:
+```
+
 > * The "User" object has no annotation. It will indicates to micro Routing API that it is the representation of the body request.
 > * You cannot send more than one object to the server as HTTP does not support this behavior.
 > * The ```@kikaha.urouting.api.Consumes``` statically defines which is the Content-Type you intent to consume for the body object.
 
 ## Am I able to handle arguments placed at the URI path?
 Yes, you are able to handle requests in a similar as JAXRS does. Bellow is an example showing how you can retrieve a user by its id. In this case, the id is placed as a **path parameter** inside the URI path you defined at ```@kikaha.urouting.api.Path``` annotation.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "public class UserResource {\n\n    // the stored data\n    final Map<Long, User> users = new HasmMap<>();\n\n    @GET\n\t\t@Path( \"users/{id}\" )\n    @Produces(\"application/json\")\n    public User retrieveUserById( @PathParam(\"id\") Long id ){\n      return users.get( id );\n    }\n}",
-      "language": "java"
+```java
+public class UserResource {
+
+    // the stored data
+    final Map<Long, User> users = new HasmMap<>();
+
+    @GET
+    @Path( "users/{id}" )
+    @Produces("application/json")
+    public User retrieveUserById( @PathParam("id") Long id ){
+      return users.get( id );
     }
-  ]
 }
-[/block]
+```
+
 > Notes:
 > * The ```@kikaha.urouting.api.PathParam``` was used to extract the "id" parameter from the path. There is also more information you can retrieve from the request using pre-defined annotation from micro Routing API. Bellow are some examples:
 > * ```@kikaha.urouting.api.QueryParam( "id" )```: Retrieves the sent query parameters named "id"
@@ -100,22 +118,40 @@ Yes, you are able to handle requests in a similar as JAXRS does. Bellow is an ex
 Yes, absolutely. Similar to JAX-RS, you can return an instance of ```kikaha.urouting.api.Response``` to define custom data you want to send back to the HTTP client.
 
 The method ```addUser``` at bellow sample code shows how you can send the **[location header](http://en.wikipedia.org/wiki/HTTP_location)** of a just created object.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "@Path( \"users\" )\n@Produces(\"application/json\")\n@Consumes(\"application/json\")\npublic class UserResource {\n\n\t\t// the stored data\n    final Map<Long, User> users = new HasmMap<>();\n\n    @GET\n\t\t@Path( \"{id}\" )\n    public User retrieveUserById( @PathParam(\"id\") Long id ){\n      return users.get( id );\n    }\n\n  \t// handling both PUT and POST to simplify the example\n    @POST @PUT\n    public Response addUser( User user ){\n      users.put( user.getId(), user );\n      return DefaultResponse.response()\n        \t.statusCode( 204 )\n        \t.header( \"Location\", \"/users/\" + user.getId() );\n    }\n}",
-      "language": "java",
-      "name": "UserResource.java"
-    },
-    {
-      "code": "public class User {\n  // weak auto-generated id for sample usage only\n  // do not use under production\n  long id = new Date().getTime();\n  String name;\n  // getters and setters here...\n}",
-      "language": "java",
-      "name": "User.java"
+```java
+@Path( "users" )
+@Produces("application/json")
+@Consumes("application/json")
+public class UserResource {
+
+		// the stored data
+    final Map<Long, User> users = new HasmMap<>();
+
+    @GET
+		@Path( "{id}" )
+    public User retrieveUserById( @PathParam("id") Long id ){
+      return users.get( id );
     }
-  ]
+
+  	// handling both PUT and POST to simplify the example
+    @POST @PUT
+    public Response addUser( User user ){
+      users.put( user.getId(), user );
+      return DefaultResponse.response()
+        	.statusCode( 204 )
+        	.header( "Location", "/users/" + user.getId() );
+    }
 }
-[/block]
+
+public class User {
+  // weak auto-generated id for sample usage only
+  // do not use under production
+  long id = new Date().getTime();
+  String name;
+  // getters and setters here...
+}
+```
+
 > Notes:
 > * The ```DefaultResponse``` is the main implementation of ```Response``` interface
 > * It has some static constructor methods to make development easier
