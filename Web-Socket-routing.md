@@ -1,7 +1,3 @@
----
-title: "Web Socket routing"
-excerpt: "A ```JSR-356```-like API to handling Web Socket resources"
----
 WebSocket is a protocol providing full-duplex communication channels over a single TCP connection. The WebSocket protocol was standardized by the IETF as RFC 6455 in 2011, and the WebSocket API in Web IDL is being standardized by the W3C. Undertow provides support for Websockets out of the box. Undertow core provides a XNIO based API, which uses the Xnio Channel interface to provide access to the web socket at a low level.
 
 Most users will want a higher level interface than this and Undertow provides a JSR-356 implementation through the ```undertow-websocket-jsr```. It is quite useful and has awesome performance, but it stills depends on **[Servlet API](http://www.javatpoint.com/servlet-api)**. As Servlet containers hurts** [Kikaha's philosophy](doc:kikaha-philosophy)** due to its **[complexity](http://blog.lunatech.com/2011/12/08/wrong-with-servlet-api)**, micro Routing API also offers a tiny layer for dealing with Web Socket Resources.
@@ -10,20 +6,24 @@ Most users will want a higher level interface than this and Undertow provides a 
 
 ## Creating my first first web socket endpoint
 The bellow sample shows how to listen to messages sent in a chat room.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "import kikaha.urouting.api.*;\n\n@WebSocket( \"chat/{room-id}\" )\npublic class ChatResource {\n\n\t@OnMessage\n\tpublic void onMessage(\n\t\t@PathParam(\"room-id\") final Long id,\n\t\tfinal String message ) {\n\t\tSystem.out.println( id + \":\" + message );\n\t}\n}",
-      "language": "java"
-    }
-  ]
+```java
+import kikaha.urouting.api.*;
+
+@WebSocket( "chat/{room-id}" )
+public class ChatResource {
+
+	@OnMessage
+	public void onMessage(
+		@PathParam("room-id") final Long id,
+		final String message ) {
+		System.out.println( id + ":" + message );
+	}
 }
-[/block]
-> Notes:
-> * The string object *message* is the message received from the WebSocket client
-> * The Long object *id* was extracted from URI path, once it is annotated with `@PathParam` annotation
-> * It is also possible to extract data from Headers using the ```@HeaderParam``` annotation the same way you use for other **[ordinary HTTP requests](doc:urouting-api)**.
+```
+#### Notes:
+ * The string object *message* is the message received from the WebSocket client
+ * The Long object *id* was extracted from URI path, once it is annotated with `@PathParam` annotation
+ * It is also possible to extract data from Headers using the ```@HeaderParam``` annotation the same way you use for other **[ordinary HTTP requests](doc:urouting-api)**.
 
 ## Listening to the Web Socket events
 Similarly to JSR-356, you are able to listen to any web socket events (```on error```, ```on open``` and ```on close```) using annotations.
