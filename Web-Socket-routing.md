@@ -27,32 +27,66 @@ public class ChatResource {
 
 ## Listening to the Web Socket events
 Similarly to JSR-356, you are able to listen to any web socket events (```on error```, ```on open``` and ```on close```) using annotations.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "import io.undertow.websockets.core.CloseMessage;\nimport kikaha.urouting.api.*;\n\n@WebSocket( \"chat/{room-id}\" )\npublic class ChatResource {\n\n\t@OnOpen\n\tpublic void onOpen(\n\t\t@HeaderParam( \"SESSION\" ) final String sessionId ) {\n\t\tSystem.out.println( sessionId );\n\t}\n\n\t@OnError\n\tpublic void onError( final Throwable cause ) {\n\t\tSystem.err.println( cause.getMessage() );\n\t}\n\n\t@OnClose\n\tpublic void onClose( final CloseMessage cm ) {\n\t\tSystem.out.println( cm.getReason() );\n\t}\n}",
-      "language": "java"
-    }
-  ]
+```java
+import io.undertow.websockets.core.CloseMessage;
+import kikaha.urouting.api.*;
+
+@WebSocket( "chat/{room-id}" )
+public class ChatResource {
+
+	@OnOpen
+	public void onOpen(
+		@HeaderParam( "SESSION" ) final String sessionId ) {
+		System.out.println( sessionId );
+	}
+
+	@OnError
+	public void onError( final Throwable cause ) {
+		System.err.println( cause.getMessage() );
+	}
+
+	@OnClose
+	public void onClose( final CloseMessage cm ) {
+		System.out.println( cm.getReason() );
+	}
 }
-[/block]
+```
 ## Sending messages to other peers
 Kikaha wrapped the Undertow WebSocket session in a ```WebSocketSession``` instance. This session instance is able to send messages to other peers, or even broadcast message to them. You can inject the  a ```WebSocketSession``` instance wherever the event method you need.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "import io.undertow.websockets.core.CloseMessage;\nimport kikaha.core.modules.websocket.WebSocketSession;\nimport kikaha.urouting.api.*;\n\n@WebSocket( \"chat/{room-id}\" )\npublic class ChatResource {\n\n\t@OnMessage\n\tpublic void onMessage( WebSocketSession session, String message ) {\n\t\tsession.broadcast( session.userPrincipal() + \" just sent: \" + message );\n\t}\n\n\t@OnOpen\n\tpublic void onOpen( WebSocketSession session ) {\n\t\tsession.broadcast( session.userPrincipal() + \" has entered into the chat room\" );\n\t}\n\n\t@OnError\n\tpublic void onError( final Throwable cause ) {\n\t\tSystem.err.println( cause.getMessage() );\n\t}\n\n\t@OnClose\n\tpublic void onClose( WebSocketSession session, CloseMessage cm ) {\n\t\tsession.broadcast( session.userPrincipal() + \" left the chat room\" );\n\t}\n}",
-      "language": "java"
-    }
-  ]
+```java
+
+import io.undertow.websockets.core.CloseMessage;
+import kikaha.core.modules.websocket.WebSocketSession;
+import kikaha.urouting.api.*;
+
+@WebSocket( "chat/{room-id}" )
+public class ChatResource {
+
+	@OnMessage
+	public void onMessage( WebSocketSession session, String message ) {
+		session.broadcast( session.userPrincipal() + " just sent: " + message );
+	}
+
+	@OnOpen
+	public void onOpen( WebSocketSession session ) {
+		session.broadcast( session.userPrincipal() + " has entered into the chat room" );
+	}
+
+	@OnError
+	public void onError( final Throwable cause ) {
+		System.err.println( cause.getMessage() );
+	}
+
+	@OnClose
+	public void onClose( WebSocketSession session, CloseMessage cm ) {
+		session.broadcast( session.userPrincipal() + " left the chat room" );
+	}
 }
-[/block]
-> ### WebSocketSession API
-> Some data provided by WebSocketSession:
-> * WebSocketSession.broadcast - sends messages to every peer on the same "room"
-> * WebSocketSession.send( "message" ).to( peer ) - sends messages to a specific peer
-> * WebSocketSession.getUserPrincipal() - returns the current logged in used
-> * WebSocketSession.getRequestHeaders() - returns all headers sent by the request
-> * WebSocketSession.getRequestParameters() - returns all parameters sent by the request
+```
+
+A brief description of some methods available on WebSocketSession:
+* WebSocketSession.broadcast - sends messages to every peer on the same "room"
+* WebSocketSession.send( "message" ).to( peer ) - sends messages to a specific peer
+* WebSocketSession.getUserPrincipal() - returns the current logged in used
+* WebSocketSession.getRequestHeaders() - returns all headers sent by the request
+* WebSocketSession.getRequestParameters() - returns all parameters sent by the request
