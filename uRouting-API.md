@@ -53,7 +53,7 @@ public class AsyncUserResource {
   public void retrieveUsers( @Context AsyncResponse response ){
     db.select().from( User.class )
       .resultList( ( foundUsers ) -> {
-        response.write( foundUsers );
+        response.write( DefaultResponse.ok(foundUsers) );
       });
   }
 }
