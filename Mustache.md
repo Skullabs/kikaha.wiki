@@ -2,7 +2,8 @@ You can use Mustache templates in order to make your HTML more readable. Out-of-
 ```xml
 <dependency>
   <groupId>io.skullabs.kikaha</groupId>
-  <artifactId>kikaha-urouting-mustache</artifactId>
+  <!-- formelly named kikaha-urouting-mustache on earlier versions -->
+  <artifactId>kikaha-mustache</artifactId>
 </dependency>
 ```
 
