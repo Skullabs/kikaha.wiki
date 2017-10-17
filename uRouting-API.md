@@ -1,63 +1,84 @@
 The uRouting (micro routing) API is a simple routing API in a JAXRS fashion optimized at compile time. It aims to provide a friendly and useful routing mechanism to developers, simplifying the way you used to create RESTFul endpoints with Undertow's API.
 
 ## What is a route?
-The router is the component that translates each incoming HTTP request to a method call. In this documentation we conventionally call these methods ```route```. The main Kikaha's **micro Routing** mechanism is defined by the ```kikaha-urouting``` module, although is also possible to through ```io.undertow.server.HttpHandler```.
+The router is the component that translates each incoming HTTP request to a method call. In this documentation we conventionally call these methods ```route```. The main Kikaha's **micro Routing** mechanism is defined by the ```kikaha-urouting``` module, which you can include on your classpath by adding the following snippet on your `pom.xml` file.
+
+```xml
+<dependency>
+  <groupId>io.skullabs.kikaha</groupId>
+  <artifactId>kikaha-urouting</artifactId>
+</dependency>
+```
 
 ## What is the micro Routing API?
-The **micro Routing** is a* compile time generated* layer that binds your controller method to the Undertow's low-level API. It means that, under the hood, a class that implements ```io.undertow.server.HttpHandler``` is generated to call your **route method**.
+The **micro Routing** is a *compile time generated* layer that binds your controller method to the Undertow's low-level API. It means that, under the hood, a class that implements ```io.undertow.server.HttpHandler``` is generated to call your **route method**. The micro routing was developed to be simple and with low (or almost no) overhead. Its API was strongly inspired by **[JAX-RS](http://www.mkyong.com/tutorials/jax-rs-tutorials/)**, **[Play Framework](https://www.playframework.com)** and **[Scalatra](http://www.scalatra.org)**, both awesome and powerful technologies that together cover most part of JVM's web developers community.
 
-## So, basically, Kikaha just delegates a request handled by Undertow's to my code?
-Yes, it is just a tiny bridge layer between your code and Undertow server.
-
-## How do I define a micro route?
-The micro routing was developed to be simple and with low (or almost no) overhead. Its API was strongly inspired by** [JAX-RS](http://www.mkyong.com/tutorials/jax-rs-tutorials/)**, **[Play Framework](https://www.playframework.com)** and **[Scalatra](http://www.scalatra.org)**, both awesome and powerful technologies that together cover most part of JVM's web developers community.
-
-Basically, to create a micro route you should annotate a method with a ```@GET``` and ```@Path``` annotations, as shown by the bellow example.
-
-> The sample codes provided here will make use of classes from ```kikaha.urouting.api``` package. Consider add the ```import kikaha.urouting.api.*;``` on your source in order to reproduce the follow examples.
-
+## Writing a simple route
+While writing a Kikaha route, you will probably notice that it have a basic structure (a convention) we should follow.
 ```java
-public class UserResource {
-
-    // the stored data
-    final List<User> users = new ArrayList<>();
-
-    @Path( "users" )
-    @GET
-    @Produces("application/json")
-    public List<User> retrieveAllUsers(){
-      return users;
-    }
+@HTTP_METHOD @Path( PATH )
+RESPONSE nameOfThisRoute( PARAMETERS ){
+  ...
 }
 ```
+Where the UPPERCASE words above means:
+ - HTTP_METHOD: an annotation which represents the HTTP Method you expect this route listen to requests.
+ - PATH: the path your route will listen to requests.
+ - PARAMETERS: A list of parameters you will be able to receive from a specific request
+ - RESPONSE: A object that will be [serialized and sent as response](https://gist.github.com/miere/e0ab26fa3fa9f9d56dbe0c4f6c68149d) to the HTTP Client
 
-#### Notes:
+Every time you write a uRouting Route, Kikaha will:
+ - Generate a wrapper class which proxies your code with Undertow's API
+ - The generated code will check if you are running Blocking operations and take care of all tricky stuffs that would be related to this
+ - It will also check if you are using Non-Blocking codes, and will generate an optimized code for this kind of requests
+ - It will ensure you are running your code on a thread-pool for long-lived requests, which allows you to run SQL queries (or other blocking operations) without any worries.
+
+When you are coding you should also be aware that:
 * It is also possible to define a root path for every route method you create on your class annotating the class with a ```@kikaha.urouting.api.Path```.
 * The ```@kikaha.urouting.api.Produces``` statically defines which is the Content-Type you intent to return
+* The ```@kikaha.urouting.api.Consumes``` statically defines which is the Content-Type you intent to receive an object from a request
 * You can have as many *route methods* as you want. There is no limitation out-of-box.
 
-## Am I able to handle requests in an asynchronous fashion?
-Yes. Some web resources may take a long time to retrieve all data needed to send a response to the HTTP client, such as database queries or web crawling. In case like this you may need to handle the request in an asynchronous fashion to avoid starving Undertow resources ( worker threads, etc ).
-
-The bellow sample code shows how you can send an asynchronous response to the client once your database have a response. The response is sent by ask the ```kikaha.urouting.api.AsyncResponse``` object that was "injected" by the **Request Context** (there is a topic covering this bellow).
+## Returning a response
+To return a response to the HTTP client you should basically return any object you want on your route method.
+The following code will serialize the `User` object and send it back to the HTTP Client.
 ```java
-public class AsyncUserResource {
-
-  // the database implementation to simplify this sample code
-  // we will use hypothetical implementation bellow to mimic an async db client
-  AsyncDBClient db;
-  
-  @GET
-  @Path("users")
-  @Produces( Mimes.JSON )
-  public void retrieveUsers( @Context AsyncResponse response ){
-    db.select().from( User.class )
-      .resultList( ( foundUsers ) -> {
-        response.write( DefaultResponse.ok(foundUsers) );
-      });
-  }
+@POST @Path("users")
+User sendUser(){
+    return new User( "Jay", "Milagroso", 1l );
 }
 ```
+But, what if you want to send a more specific response, including Cookies or HTTP Headers?
+In this case, you better return any object that implements a specific Response Type Interface `kikaha.urouting.api.Response`. The `kikaha.urouting.api.DefaultResponse` has a lot of methods which could helps you on the most common cases. Bellow there's an example that will send the same `User` object, but including a few headers.
+```java
+@POST @Path("users")
+Response sendUser(){
+    return DefaultResponse.ok()
+        .entity( new User( "Jay", "Milagroso", 1l ) )
+        .header( "Access-Control-Allow-Origin", "*" );
+}
+```
+#### Notes:
+ * The ```DefaultResponse``` is the main implementation of ```Response``` interface
+ * It has some static constructor methods to make development easier
+ * It allows you to set the **response status code**, **include headers** and **define new cookies**.
+ * It also allows you to **define the body** and the **content-type** of your response.
+
+## Using the reactive API
+Undertow have a very optimized API and one of the reasons it performs so well is because of fact it handles requests in a reactive way, allowing developers to take advantage from modern frameworks which uses Asynchronous APIs. Kikaha have abstracted this behavior on uRouting API through the AsyncResponse object.
+
+Unlike synchronous routes, asynchronous routes should not have return objects. Also, it expects a special object (AsyncResponse) to be "injected" on the parameter list. Let's see an example:
+```java
+@POST @Path("users")
+void sendUser( @Context AsyncResponse asyncResp ){
+    // myAsyncDB is a hypothetical object that retrieves an user asynchronously.
+    myAsyncDB.retrieveUser( user -> {
+        Response resp = DefaultResponse.ok().entity( user ).header( "Access-Control-Allow-Origin", "*" );
+        asyncResp .write( resp )
+    });
+}
+```
+As we can see on the above code, it uses `AsyncResponse` object to send the response once it receives the response from our hypothetical _myAsyncDB_ client.
 
 ## Which HTTP methods you are able to handle?
 The following HTTP methods Kikaha is able to handle:
@@ -85,12 +106,11 @@ public class UserResource {
     }
 }
 ```
+#### Notes
+* The "User" object has no annotation. It will indicates to micro Routing API that it is the representation of the body request.
+* You cannot send more than one object to the server as HTTP does not support this behavior.
 
-> * The "User" object has no annotation. It will indicates to micro Routing API that it is the representation of the body request.
-> * You cannot send more than one object to the server as HTTP does not support this behavior.
-> * The ```@kikaha.urouting.api.Consumes``` statically defines which is the Content-Type you intent to consume for the body object.
-
-## Am I able to handle arguments placed at the URI path?
+## Receiving arguments placed at the URI path
 Yes, you are able to handle requests in a similar as JAXRS does. Bellow is an example showing how you can retrieve a user by its id. In this case, the id is placed as a **path parameter** inside the URI path you defined at ```@kikaha.urouting.api.Path``` annotation.
 ```java
 public class UserResource {
@@ -106,57 +126,12 @@ public class UserResource {
     }
 }
 ```
-
 ####  Notes:
  * The ```@kikaha.urouting.api.PathParam``` was used to extract the "id" parameter from the path. There is also more information you can retrieve from the request using pre-defined annotation from micro Routing API. Bellow are some examples:
  * ```@kikaha.urouting.api.QueryParam( "id" )```: Retrieves the sent query parameters named "id"
  * ```@kikaha.urouting.api.CookieParam( "SESSION_ID" )```: Retrieves the first sent cookie named "SESSION_ID"
  * ```@kikaha.urouting.api.HeaderParam( "X-Token" )```: Retrieves the first send header named "X-Token".
  * You can also **inject arguments from the Request Context** using the ```@kikaha.urouting.api.Context```.
-
-## Am I able to define Headers, Cookies or custom status codes for my route methods?
-Yes, absolutely. Similar to JAX-RS, you can return an instance of ```kikaha.urouting.api.Response``` to define custom data you want to send back to the HTTP client.
-
-The method ```addUser``` at bellow sample code shows how you can send the **[location header](http://en.wikipedia.org/wiki/HTTP_location)** of a just created object.
-```java
-@Path( "users" )
-@Produces("application/json")
-@Consumes("application/json")
-public class UserResource {
-
-		// the stored data
-    final Map<Long, User> users = new HasmMap<>();
-
-    @GET
-		@Path( "{id}" )
-    public User retrieveUserById( @PathParam("id") Long id ){
-      return users.get( id );
-    }
-
-  	// handling both PUT and POST to simplify the example
-    @POST @PUT
-    public Response addUser( User user ){
-      users.put( user.getId(), user );
-      return DefaultResponse.response()
-        	.statusCode( 204 )
-        	.header( "Location", "/users/" + user.getId() );
-    }
-}
-
-public class User {
-  // weak auto-generated id for sample usage only
-  // do not use under production
-  long id = new Date().getTime();
-  String name;
-  // getters and setters here...
-}
-```
-
-#### Notes:
- * The ```DefaultResponse``` is the main implementation of ```Response``` interface
- * It has some static constructor methods to make development easier
- * It allows you to set the **response status code**, **include headers** and **define new cookies**.
- * It also allows you to **define the body** and the **content-type** of your response.
 
 ## Injecting dependencies into routes
 All Kikaha's uRouting route is automatically deployed as **[an injectable service](doc:dependency-injection)**. In practice, it means that, if you are using the **[CDI module](doc:dependency-injection)**, you could inject any dependency through the ```@javax.inject.Inject``` annotation, even if you does not annotate the class with the ```@javax.inject.Singleton``` annotation.
@@ -233,7 +208,8 @@ public class UserResource {
   }
 }
 ```
-The above sample implementation shows how is possible to inject a Tenant object (representing which is the tenant of current request) in the routing method. At this example, we are assuming that the Tenant Id is the current sub-domain, like ```mycustomer.mydomain.com```, but it is possible to retrieve this information from dynamic sources like databases or some cache mechanisms like **[Hazelcast](doc:hazelcast-integration) **.
+The above sample implementation shows how is possible to inject a Tenant object (representing which is the tenant of current request) in the routing method. At this example, we are assuming that the Tenant Id is the current sub-domain, like ```mycustomer.mydomain.com```, but it is possible to retrieve this information from dynamic sources like databases or some cache mechanisms like **[Hazelcast](hazelcast) **.
+
 ## Handling File Uploads
 The sample code bellow shows how to handle an upload request with *'multipart/form-data'* content type.
 ```java
@@ -278,7 +254,8 @@ public class QueryTimeoutExceptionHandler
   }
 }
 ```
-> Note that we should make ```QueryTimeoutExceptionHandler``` **[injectable](doc:dependency-injection)**, in order be automatically discovered by Kikaha's start up routine. That's the reason we put the ```@Singleton``` annotation into the class.
+> Note that we should make ```QueryTimeoutExceptionHandler``` **[injectable](dependency-injection)**, in order be automatically discovered by Kikaha's start up routine. That's the reason we put the ```@Singleton``` annotation into that class.
+
 ## Handling custom Content Types
 What if you are designing an application that will receive data in an uncommon content-type like CVS or even XLS? Kikaha allows developers to include new mechanisms to handle and write back data in any formats (Content-Type) he needs. These mechanisms are called **Serializers and Unserializers**.
 
