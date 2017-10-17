@@ -18,10 +18,10 @@
 
 **ESSENTIAL MODULES**
 - [μRouting API](urouting-api)
-- [WebSocket Routing](web-socket-routing)
-- [Database Connection Pool](database-access)
-- [JSON with Jackson](json-with-jackson)
-- [Protobuf](protobuf)
+- [WebSocket Routing](Web-Socket-routing)
+- [Database Connection Pool](Database-Access)
+- [JSON with Jackson](JSON-with-Jackson)
+- [Protobuf](Proto-Buffers)
 - [Mustache Templates](mustache)
 - [Rocker Templates](rocker-templates)
 - [BCrypt](bcrypt)
