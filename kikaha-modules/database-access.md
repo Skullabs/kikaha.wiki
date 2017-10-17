@@ -1,63 +1,69 @@
----
-title: "Database Access"
-excerpt: "Configuring a Connection Pool for your JDBC-based database connections"
----
-Connection Pool is a convenient way to deal with JDBC connections and provide nice and efficient performance to the application at all. ViburDBCP is an impressively fast and lightweight Database Connection Pool which Kikaha's Database module provides tight integration with. Include ```kikaha-db``` module on your project in order to have Database support.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "kikaha project add-dep \"io.skullabs.kikaha:kikaha-db\"",
-      "language": "shell"
-    },
-    {
-      "code": "<dependency>\n  <groupId>io.skullabs.kikaha</groupId>\n  <artifactId>kikaha-db</artifactId>\n</dependency>",
-      "language": "xml",
-      "name": "Maven"
-    }
-  ]
-}
-[/block]
+# Database Access
+Connection Pool is a convenient way to deal with JDBC connections and provide nice and efficient performance to the application at all. ViburDBCP is an impressively fast and lightweight Database Connection Pool which Kikaha's Database module provides tight integration with. Include ```kikaha-db``` module on your project in order to have this feature enabled.
+```xml
+<dependency>
+  <groupId>io.skullabs.kikaha</groupId>
+  <artifactId>kikaha-db</artifactId>
+</dependency>
+```
 
-[block:api-header]
-{
-  "type": "basic",
-  "title": "Configuring the database module"
-}
-[/block]
-All *DataSource* configurations are made through the ```server.datasources``` entry point at the ```application.conf```.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "server:\n\tdatasources:\n    default:\n      log-query-execution-longer-than-ms: 20\n      log-stacktrace-for-long-query-execution: false\n      default-auto-commit: true\n      jdbc-url: \"jdbc:mysql://db.corp.com/test_db\"\n      username: \"username\"\n      password: \"p@5zw0rd\"\n\n    production:\n      jdbc-url: \"jdbc:mysql://db.corp.com/test_db\"\n      username: \"username\"\n      password: \"p@5zw0rd\"\n\n    development:\n      jdbc-url: \"jdbc:mysql://localhost/test_db\"\n      username: \"root\"\n      password: \"\"",
-      "language": "text",
-      "name": "application.conf"
-    }
-  ]
-}
-[/block]
-Above we have a sample DataSource configuration named ```production```, another one named ```development```, and a third one named ```default```. As you can see, both have the ```jdbc-url```, ```username``` and ```password``` attributes defines: these are required parameters any DataSource should have. Any other parameter is optional, and is configured to use **[Vibur's default values](http://vibur.org)**.
+## Configuring the database module
+All *DataSource* configurations are made through the ```server.db.datasources``` entry point at the ```application.conf```. Note that, on 2.0.x and earlier versions this configuration were available at `server.datasources`.
+```yml
+server:
+  db:
+    datasources:
+      default:
+        log-query-execution-longer-than-ms: 20
+        log-stacktrace-for-long-query-execution: false
+        default-auto-commit: true
+        jdbc-url: "jdbc:mysql://db.corp.com/test_db"
+        username: "username"
+        password: "p@5zw0rd"
+
+      production:
+        jdbc-url: "jdbc:mysql://db.corp.com/test_db"
+        username: "username"
+        password: "p@5zw0rd"
+
+      development:
+        jdbc-url: "jdbc:mysql://localhost/test_db"
+        username: "root"
+        password: ""
+```
+Above we have a sample DataSource configuration named ```production```, another one named ```development```, and a third one named ```default```. As you can see, both have the ```jdbc-url```, ```username``` and ```password``` attributes defined: they are required parameters. Any other parameter is optional as it uses **[Vibur's default values](http://vibur.org)**.
 
 The code bellow makes use from the ```production``` DataSource.
-[block:code]
-{
-  "codes": [
+```java
+import kikaha.core.api.*;
+import javax.inject.*;
+import javax.sql.*;
+
+@Singleton
+public class EmployeeSearchService {
+
+  @Inject
+  @Named("production") // could be omitted if using the 'default' one.
+  DataSource db;
+
+  public void printAllEmployees()
+  {
+    try (Connection con = ds.getConnection())
     {
-      "code": "package sample;\n\nimport kikaha.core.api.*;\nimport javax.inject.*;\nimport javax.sql.*;\n\n@Singleton\npublic class EmployeeSearchService {\n\n  @Inject\n  @Named(\"production\") // could be omitted if using the 'default' one.\n  DataSource db;\n\n  public printAllEmployees()\n  {\n\t\ttry (Connection con = ds.getConnection())\n    {\n      Statement stmt = con.createStatement();\n      ResultSet rs = stmt.executeQuery(\"select empid, name from Employee\");\n\n      while(rs.next()){\n        String msg = \"Employee ID=\"+rs.getInt(\"empid\")+\", Name=\"+rs.getString(\"name\");\n        System.out.println( msg );\n      }\n    }\n  }\n}",
-      "language": "java",
-      "name": "EmployeeSearchService.java"
+      Statement stmt = con.createStatement();
+      ResultSet rs = stmt.executeQuery("select empid, name from Employee");
+
+      while(rs.next()){
+        String msg = "Employee ID="+rs.getInt("empid")+", Name="+rs.getString("name");
+        System.out.println( msg );
+      }
     }
-  ]
+  }
 }
-[/block]
-Is  possible to note that, in order to inject "production" DataSource, you should specify the source name through the ```@javax.inject.Named``` annotation. You will have to use that annotation for every DataSource injection point, except when you intent to inject the ```default``` DataSource - in this case, the ```@Named``` annotation is optional.
-[block:api-header]
-{
-  "type": "basic",
-  "title": "Connection Pool configuration parameters"
-}
-[/block]
+```
+You can notice that, in order to inject "production" DataSource, you should specify the source name through the ```@javax.inject.Named``` annotation. You will have to use that annotation for every DataSource injection point, except when you intent to inject the ```default``` DataSource - in this case, the ```@Named``` annotation is optional.
+
+## Connection Pool configuration parameters
 Most of *Vibur*s configuration was brought to the Kikaha Database module and are available to developers use. Bellow is a list of available parameters and its default values. For more informations, please refer to the Vibur's **[documentation](http://www.vibur.org/#configuration-settings)**. 
 
 * pool-initial-size: 10
