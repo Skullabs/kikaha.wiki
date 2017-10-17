@@ -29,7 +29,7 @@
 **CLOUD MODULES**
 - [Hazelcast](hazelcast)
 - [Consul.io](Consul.io)
-- [Codahale's Metrics](codahales-metrics)
+- [Codahale's Metrics](Codahale-Metrics)
 - [Auth0 Single Sign-On](auth0)
 - [μWorkers - Actor-like API](uworkers)
 
