@@ -1,4 +1,3 @@
-# Database Access
 Connection Pool is a convenient way to deal with JDBC connections and provide nice and efficient performance to the application at all. ViburDBCP is an impressively fast and lightweight Database Connection Pool which Kikaha's Database module provides tight integration with. Include ```kikaha-db``` module on your project in order to have this feature enabled.
 ```xml
 <dependency>
