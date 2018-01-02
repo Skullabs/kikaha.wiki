@@ -1,5 +1,5 @@
 **WELCOME**
-- [What is kikaha?](what-is-kikaha)  
+- [About](About-kikaha)  
 - [Kikaha philosophy](kikaha-philosophy)
 
 **GETTING STARTED**
