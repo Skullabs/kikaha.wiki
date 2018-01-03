@@ -1,45 +1,16 @@
----
-title: "Kikaha's command line interface tool"
-excerpt: "Install the Kikaha's command line interface and avoid repetitive boilerplate."
----
 As a JVM based project, it was no-brainer use Maven as it development platform. It is quite versatile and has a lot of out-of-box plugins that makes developer life easier. But, some tasks like create a new project and add dependencies could be repetitive. Sometimes, automate repetitive tasks could be easier if done in a simple bash script.
 
 Here enters Kikaha' command line interface tool. It was designed to avoid repetitive tasks while working with Kikaha. Also, it could be useful to automate any Maven ou Bash Script task a developer intent to do more than once.
-[block:api-header]
-{
-  "type": "basic",
-  "title": "Installation instructions"
-}
-[/block]
+## Installation instructions
 Kikaha's _cli_ installation is easy as running the bellow commands on your console. It will manage a custom maven installation, configure some logging stuffs (making maven output a little less verbose and opaque), and install the default plugin repository.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "curl -s http://download.kikaha.io/installer | bash",
-      "language": "shell"
-    }
-  ]
-}
-[/block]
+```shell
+curl -s http://download.kikaha.io/installer | bash
+```
 After the installation process, please close and re-open your terminal console and type the bellow command to finish the configuration process.
-[block:code]
-{
-  "codes": [
-    {
-      "code": "kikaha setup",
-      "language": "shell"
-    }
-  ]
-}
-[/block]
-
-[block:api-header]
-{
-  "type": "basic",
-  "title": "Basic commands"
-}
-[/block]
+```shell
+kikaha setup
+```
+## Basic commands
 The basic cli syntax is:
 ```kikaha <command> <subcommand> <args> [--var1=foo --var2=bar ... --varN=blah]```
 
@@ -77,6 +48,6 @@ Bellow is described all built-in commands and its correct syntax. All these comm
 - ```--name=<name>``` - useful only if artifact-id or group-id are not set, once it set these values if they are not set.
 
 **Available project templates**
-- ```1.6``` - creates a raw project with CDI and Logback support for 1.6.X version of Kikaha.
-- ```2.0``` - creates a raw project with CDI and Logback support for 2.X version of Kikaha.
+- ```2.0``` - creates a raw project with CDI and Logback support for 2.0.X version of Kikaha.
 - ```2.0-kotlin``` - creates the same 2.0 project, but with (experimental) Kotlin support.
+- ```2.1``` - creates a raw project with CDI and Logback support for 2.1.X version of Kikaha.
