@@ -44,7 +44,7 @@
 
 **TUTORIALS**  
 [Creating your first HTTP route](creating-your-first-http-route)  
-[Kikaha's command line interface](kikahas-cli)  
+[Kikaha's command line interface](kikahas-command-line-interface-tool)  
 [Configuring your favorite IDE](configuring-your-favorite-ide)  
 [Wro4j Integration](https://github.com/Skullabs/kikaha/wiki/Kikaha-Wro4j-Integration)
 
