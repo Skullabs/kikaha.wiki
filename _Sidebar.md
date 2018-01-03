@@ -4,7 +4,7 @@
 
 **GETTING STARTED**  
 [Getting started in 1 minute](getting-started-in-1-minute)  
-[Creating a Kikaha maven project](getting-started)  
+[Creating a Kikaha maven project](Creating-a-Kikaha-maven-project)  
 [Logging configuration](logging-configuration)  
 [Architecture overview](architecture-overview)  
 [Configuring the server](configuring-the-server)
