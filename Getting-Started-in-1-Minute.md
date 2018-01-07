@@ -1,4 +1,5 @@
-As a micro-service middleware, Kikaha is just a library that helps developers to write fast codes faster. In practice it means that you can use any JVM build tool to create you project. Kikaha is available at the Maven Central Repository, so, if you choose to use Maven to build Kikaha we encourage you to take a look at the **[Creating a Kikaha maven project](getting-started)** guide.
+# Getting Started in 1 Minute
+As a micro-service middleware, Kikaha is just a library that helps developers to write fast codes faster. In practice it means that you can use any JVM build tool to create you project. Kikaha is available at the Maven Central Repository, so, if you choose to use Maven to build Kikaha we encourage you to take a look at the **[Creating a Kikaha maven project](Creating-a-Kikaha-maven-project)** guide.
 
 To automate most of build routines that maven imposes, Kikaha also comes with a simple Command Line Tool. Indeed, the fastest way to create the first Kikaha is through the [Kikaha's CLI](kikahas-command-line-interface-tool) .
 
@@ -23,7 +24,7 @@ You just created an empty Kikaha project from empty-project template. It becomes
 
 > Out-of-box there is more than one project template available. Please, take a look at the **[Project templates](kikahas-command-line-interface-tool#section-project-templates-)** page for more details.
 
-As opposite from a Kikaha project created as an **[ordinary maven project](getting-started)**, your just created project does not follow the default maven directory structure convention. Indeed, maven lets you configure your own structure, if you want it. The default directory structure we have here were designed to be less verbose and be easier to understand, specially for those developers that isn't quite familiar with Maven.
+As opposite from a Kikaha project created as an **[ordinary maven project](Creating-a-Kikaha-maven-project)**, your just created project does not follow the default maven directory structure convention. Indeed, maven lets you configure your own structure, if you want it. The default directory structure we have here were designed to be less verbose and be easier to understand, specially for those developers that isn't quite familiar with Maven.
 - ```source``` - To place your routes and another Java classes
 - ```resources``` - To place your resource files ( Server configuration, JPA configuration, template configuration, etc )
 - ```webapp``` - To place your static files or templates
@@ -33,4 +34,4 @@ As opposite from a Kikaha project created as an **[ordinary maven project](getti
 ## Nexts steps
 Now that you just finished your _1 minute tutorial_ you may be interested in:
 - **[Creating your first Http Route](creating-your-first-http-route)**
-- **[Serving static assets](routing-static-assets)** - when you just want a fast service to server static HTML or Mustache-based content
+- **[Serving static assets](Routing-static-assets)** - when you just want a fast service to server static HTML or Mustache-based content

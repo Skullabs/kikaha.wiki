@@ -41,7 +41,7 @@ Since 2.1.0 version Kikaha does not follow the default maven directory structure
 - ```tests``` - For your unit tests
 - ```tests-resources``` - For your test resources
 
-Kikaha uses SLF4j as its main logging provider. You are allowed to use any SLF4j compliant implementation. At this example, we are using Logback. We encourage you to take a look at the **[Logging Configuration](logging-configuration)** topic for more details about how to properly configure a logging system for your application.
+Kikaha uses SLF4j as its main logging provider. You are allowed to use any SLF4j compliant implementation. At this example, we are using Logback. We encourage you to take a look at the **[Logging Configuration](Logging-Configuration)** topic for more details about how to properly configure a logging system for your application.
 
 ## Running your application
 Kikaha has its own maven plugin (```kikaha-maven-plugin```). You can use it to run your project without the need to deploy it in pre-built environment. As mentioned before, this plugin was already set on ```kikaha-project``` so, you don't have to mind about its configuration. You are able to run the server directly from the command line:
@@ -90,4 +90,4 @@ As mentioned before, ```kikaha-project``` provides a set of dependencies ready t
   </dependency>
 </dependencies>
 ```
-You can get more details about these dependencies at the **[Architecture Overview](architecture-overview)** topic of  this documentation.
+You can get more details about these dependencies at the **[Architecture Overview](Architecture-Overview)** topic of  this documentation.

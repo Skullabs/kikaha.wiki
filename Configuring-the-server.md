@@ -6,12 +6,12 @@ You can start using Kikaha without defining any configuration, since sensible de
 
 Kikaha's configuration system was quite inspired on the Typesafe Config library. In fact, it served as the main configuration abstraction for Kikaha since its first version. Despite is was a very reliable and well tested library it also had a very verbose internal API, which made the code that relied on it hard to maintain. The new configuration abstraction is YML-based, but kept the best features from Config library, merging configuration files between modules.
 
-## Where configuration is read from?
+### Where configuration is read from?
 Every Kikaha module has a ```META-INF/defaults.yml``` file. These files should contain all required configuration a module should had. During the server bootstrap all ```defaults.yml``` files found at the classpath are read and merged with all ```conf/application.conf``` files. This allow developers to write their custom ```conf/application.yml``` and place it on your project to change the server's default parameters.
 
 If you are testing your source code, and need special configuration parameters in order to setup your test environment, you can create a file called ```conf/application-test.yml```. Any parameter set there will override those set at your ```conf/application.yml```.
 
-## Creating a configuration file for your project
+### Creating a configuration file for your project
 Any file placed at the ```resources``` folder will be available at the classpath of your application. You can create the ```conf/application.yml``` at that folder and overwrite any server parameter you need to get your application up and running.
 
 Once it is a simple YML file, you can also put any extra parameter you want on it. The bellow sample code shows you how to consume a configuration entry from your ```conf/application.yml``` file.

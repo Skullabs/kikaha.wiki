@@ -1,3 +1,4 @@
+# Mustache
 You can use Mustache templates in order to make your HTML more readable. Out-of-box, there is two ways which Kikaha allows developers to use Mustache: serving static templates or defining custom routes that renders mustache templates. Kikaha provides these features as a tiny layer above the [JMustache](https://github.com/samskivert/jmustache) library. To enable this feature on your project include the following dependency on your project:
 ```xml
 <dependency>

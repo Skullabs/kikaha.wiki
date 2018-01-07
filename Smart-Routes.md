@@ -1,3 +1,4 @@
+# Smart Routes
 Smart Routes are routes that can change the default behavior of standard requests. With Smart Routes you can redirect, intercept, filter and also proxy requests to another server. There is five basic types of Smart Routes on Kikaha:
 - Proxy Routes: where you can proxy specific requests to another server
 - Rewrite Routes: permit to rewrite request paths (similar to Apache httpd's ```mod_rewrite```)

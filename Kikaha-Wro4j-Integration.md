@@ -1,3 +1,4 @@
+# Wro4j Integration
 > Note this guide uses the former `Kikaha v2.0.4` and the wro4j's version `v1.8.0`.
 
 Improving web page performance with [**Wro4j**](https://github.com/wro4j/wro4j) in **Kikaha**.

@@ -119,7 +119,7 @@ Kikaha was designed to be small, and thus, it means its dependency tree was care
 * **[SLF4j](http://www.slf4j.org/)** - The Kikaha's main logger. See **[Logging Configuration](doc:logging-configuration)** for more details.
 * **[JSR-330](http://download.oracle.com/otndocs/jcp/dependency_injection-1.0-final-oth-JSpec/)** - Dependency Injection for Java 1.0 Final Release.
 
-# Understanding Undertow's Internal Architecture"
+# Undertow's Internal Architecture
 Undertow is directly responsible for Kikaha's throughput performance. So, to obtain the best performance results from Kikaha we have to understand the Undertow architecture.
 
 Basically, Undertow have three important things:

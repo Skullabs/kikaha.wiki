@@ -1,3 +1,4 @@
+# Kikaha Philosophy
 > Man cannot discover new oceans unless he has the courage to lose sight of the shore.
 
 Quite often we hear a sales man talking about innovation, how his company will delivery a new version of a software bringing up a huge set of features that will change the way the industry will perform its daily tasks. But a wise developer will take a look into that software and see that the innovation the seller was talking about was just a few buttons that shows new windows. *We all know that innovation isn't about offer new features, but a create an experience that really solves the end user's problem.*

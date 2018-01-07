@@ -1,3 +1,4 @@
+# Logging Configution
 Kikaha uses SLF4J as its main log implementation. It means you can use any logging service that is compatible with SLF4J as you logging implementation.
 
 ## Using the SLF4j

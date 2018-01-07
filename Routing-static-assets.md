@@ -1,3 +1,4 @@
+# Routing static assets
 Serving a public resource in Kikaha is the same as serving any other HTTP request. Well, almost the same: it is easier! Basically, it mirrors the URI location sent as request to the web asset folder (usually configured as ```webapp```).
 
 By default, routing static assets is disabled once Kikaha's design is focused on micro-services APIs. To enable you can set the ```server.static.enable``` property to ```true``` on your configuration file.

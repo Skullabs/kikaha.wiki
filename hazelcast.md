@@ -1,3 +1,4 @@
+# Hazelcast
 Hazelcast is an open source in-memory data grid. It was designed to store data in-memory but in a distributed fashion, similarly to Memcached and Redis. The ```kikaha-hazelcast``` module integrated the most used structures that Hazelcast offers. This guide will cover these features and how do configure them. For a complete set of configurations and features that Hazelcast offers, please refer to the **[Hazelcast documentation](http://hazelcast.org)**.
 To enable this integration, just include the Hazelcast module on your _classpath_.
 ```xml
