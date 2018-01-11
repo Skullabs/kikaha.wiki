@@ -35,8 +35,8 @@
 
 **AWS-RELATED MODULES**  
 [Overview of AWS-Related Modules](AWS-Related-Modules)  
-[AWS IAM Credentials](AWS-IAM-Credentials)  
 [Deploying Applications on AWS](Deploying-Applications-to-AWS)
+[AWS IAM Credentials](AWS-IAM-Credentials)  
 [AWS EC2](https://github.com/Skullabs/kikaha/issues/new?labels=documentation&title=AWS+EC2&body=It+would+be+great+to+have+a+detailed+documentation+about+AWS+EC2.)  
 [AWS SQS queues](https://github.com/Skullabs/kikaha/issues/new?labels=documentation&title=AWS+SQS+Queues&body=It+would+be+great+to+have+a+detailed+documentation+about+AWS+SQS+Queues.)  
 [AWS CloudWatch metrics](https://github.com/Skullabs/kikaha/issues/new?labels=documentation&title=AWS+CloudWatch+Metrics&body=It+would+be+great+to+have+a+detailed+documentation+about+AWS+CloudWatch+Metrics.)  

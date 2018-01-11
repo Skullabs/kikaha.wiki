@@ -1,6 +1,8 @@
 # Deploying applications on AWS
 There are many ways to deploy AWS applications. On this guide we will talk about S3 and Code Deploy and how we would be able to use both of them to automate your deployment routine.
 
+> Before you go further, ensure you have your IAM credentials properly [configured on your application](AWS-IAM-Credentials) and EC2 instances.
+
 # Deploy artifacts to AWS S3
 You can easily send your project artifact to a S3 bucket. Here are the steps you need to do:
 
