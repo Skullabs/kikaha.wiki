@@ -33,6 +33,7 @@
 [BCrypt](BCrypt)
 
 **CLOUD MODULES**  
+[Overview of Cloud Modules](Overview-of-Cloud-Module)
 [Consul.io](Consul.io)  
 [Codahale's Metrics](Codahale-Metrics)  
 [Auth0 Single Sign-On](Auth0)  
