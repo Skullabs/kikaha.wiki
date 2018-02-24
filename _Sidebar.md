@@ -5,9 +5,15 @@
 **GETTING STARTED**  
 [Getting started in 1 minute](Getting-Started-in-1-Minute)  
 [Creating a Kikaha maven project](Creating-a-Kikaha-maven-project)  
+[Architecture overview](Architecture-Overview)
+
+**TUTORIALS**  
 [Logging configuration](Logging-Configuration)  
-[Architecture overview](Architecture-Overview)  
-[Configuring the server](Configuring-the-server)
+[Configuring the server](Configuring-the-server)  
+[Creating your first HTTP route](creating-your-first-http-route)  
+[Kikaha's command line interface](kikahas-command-line-interface-tool)  
+[Configuring your favorite IDE](configuring-your-favorite-ide)  
+[Wro4j Integration](Kikaha-Wro4j-Integration)
 
 **CORE FEATURES**  
 [HTTP and HTTPS](HTTP-and-HTTPS)  
@@ -43,12 +49,6 @@
 [AWS Application Load Balancer](https://github.com/Skullabs/kikaha/issues/new?labels=documentation&title=AWS+ALB&body=It+would+be+great+to+have+a+detailed+documentation+about+AWS+Load+Balacer.)  
 [AWS Lambda functions](https://github.com/Skullabs/kikaha/issues/new?labels=documentation&title=AWS+Lambda&body=It+would+be+great+to+have+a+detailed+documentation+about+AWS+Lambda+Functions.)  
 [AWS X-Ray](https://github.com/Skullabs/kikaha/issues/new?labels=documentation&title=AWS+X-RAY&body=It+would+be+great+to+have+a+detailed+documentation+about+AWS+X-RAY.)
-
-**TUTORIALS**  
-[Creating your first HTTP route](creating-your-first-http-route)  
-[Kikaha's command line interface](kikahas-command-line-interface-tool)  
-[Configuring your favorite IDE](configuring-your-favorite-ide)  
-[Wro4j Integration](Kikaha-Wro4j-Integration)
 
 **ADVANCED TOPICS**  
 [Creating custom modules](Creating-Custom-Modules)  
