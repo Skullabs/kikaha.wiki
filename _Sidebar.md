@@ -13,8 +13,8 @@
 [Creating your first HTTP route](creating-your-first-http-route)  
 [Kikaha's command line interface](kikahas-command-line-interface-tool)  
 [Configuring your favorite IDE](configuring-your-favorite-ide)  
-[Wro4j Integration](Kikaha-Wro4j-Integration)
-[CircleCI Integration](CircleCI-Integration)
+[Wro4j Integration](Kikaha-Wro4j-Integration)  
+[CircleCI Integration](CircleCI-Integration)  
 
 **CORE FEATURES**  
 [HTTP and HTTPS](HTTP-and-HTTPS)  
