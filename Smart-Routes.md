@@ -81,11 +81,11 @@ server:
       always-allow-origin: false
       always-allow-credentials: false
       allowed-methods: [ "GET" ]
-      allowed-hosts:
+      allowed-origins: [ "https://allowedhost.example.com", "https://kikaha.example.com" ]
 ```
 All CORS-related parameters are placed inside the ```server.smart-routes.cors``` path at the configuration file:
 - **enabled**: defines where CORS filters is enabled
 - **allowed-methods**: define which HTTP Methods are allowed.
-- **allowed-hosts**: define which sources could make CORS requests on your application. It could be empty if the ```always-allow-origin``` is set to ```true```.
+- **allowed-origins**: define which sources could make CORS requests on your application. It could be empty if the ```always-allow-origin``` is set to ```true```.
 - **always-allow-origin**: (optional - default false) if ```true```, it will accept of any source
 - **always-allow-credentials**: (optional - default false) if ```true```, it will accept cookies from any source.
